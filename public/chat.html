@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<!-- Custom Style -->
+  <style>
+    body {
+      background: #111;
+    }
+
+    .chat-container {
+      max-width: 500px;
+      height: 90vh;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      background: #0b141a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .chat-header {
+      padding: 10px 15px;
+      background: #202c33;
+      color: white;
+    }
+
+    .chat-header h6 {
+      margin: 0;
+      font-weight: bold;
+    }
+
+    /* CHAT BODY */
+    .chat-body {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #ece5dd;
+    }
+
+    /* MESSAGE */
+    .message-row {
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .message-row.me {
+      justify-content: flex-end;
+    }
+
+    .message-row.other {
+      justify-content: flex-start;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .message.me {
+      background: #dcf8c6;
+    }
+
+    .message.other {
+      background: white;
+    }
+
+    .message-name {
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .message-time {
+      font-size: 10px;
+      text-align: right;
+      color: gray;
+    }
+
+    /* INPUT */
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background: #202c33;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border-radius: 20px;
+      border: none;
+      padding: 8px 12px;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      border: none;
+      background: #00a884;
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+    }
+</style>
+
+<body>
+<div class="chat-container">
+  <!-- HEADER -->
+  <div class="chat-header">
+    <h6 id="receiverName" class="user-list" style="color: white;">Memuat nama...</h6>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chatBox" class="chat-body"></div>
+
+  <!-- INPUT -->
+  <div class="chat-input">
+    <input id="message" class="form-control me-2" placeholder="Ketik pesan...">
+    <button id="sendBtn" >➤</button>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>
