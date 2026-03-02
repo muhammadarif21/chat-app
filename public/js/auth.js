@@ -44,9 +44,9 @@ async function register() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if (!isValid(email, password)) {
+  /*if (!isValid(email, password)) {
     return alert("Data tidak valid!");
-  }
+  }*/
 
   try {
     const res = await fetch(`${API}/register`, {
