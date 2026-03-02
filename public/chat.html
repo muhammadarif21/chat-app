@@ -46,6 +46,13 @@
     }
 
     /* MESSAGE */
+
+    #message {
+      resize: none;            /* User tidak bisa tarik manual */
+      min-height: 40px;        /* Tinggi minimal awal */
+      max-height: 150px;       /* Batas maksimal agar tidak memenuhi layar */
+      transition: height 0.1s; /* Animasi halus saat memanjang */
+    }
     .message-row {
       display: flex;
       margin-bottom: 10px;
@@ -64,6 +71,8 @@
       padding: 8px 10px;
       border-radius: 8px;
       font-size: 14px;
+      white-space: pre-wrap;  /* Menjaga baris baru (\n) tetap tampil */
+      word-wrap: break-word; /* Mencegah teks panjang merusak layout */
     }
 
     .message.me {
@@ -91,6 +100,7 @@
       display: flex;
       padding: 10px;
       background: #202c33;
+
     }
 
     .chat-input input {
@@ -124,7 +134,7 @@
 
   <!-- INPUT -->
   <div class="chat-input">
-    <input id="message" class="form-control me-2" placeholder="Ketik pesan...">
+    <textarea id="message" class="form-control" placeholder="Ketik pesan..." rows="1"></textarea>
     <button id="sendBtn" >➤</button>
   </div>
 </div>

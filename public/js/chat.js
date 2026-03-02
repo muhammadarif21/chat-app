@@ -30,10 +30,23 @@ document.addEventListener("DOMContentLoaded", () => {
   // Event Listeners
   sendBtn.addEventListener("click", sendMessage);
 
+  const messageInput = document.getElementById("message");
+
+  // Fungsi untuk mengatur tinggi otomatis
+  function autoResize() {
+    messageInput.style.height = 'auto'; // Reset tinggi dulu
+    messageInput.style.height = messageInput.scrollHeight + 'px'; // Set ke tinggi konten
+  }
+
+  // Event Listener saat mengetik
+  messageInput.addEventListener("input", autoResize);
+
   messageInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       sendMessage();
+      // Setelah kirim, reset tinggi ke semula
+      messageInput.style.height = 'auto';
     }
   });
 
@@ -100,7 +113,7 @@ async function loadMessages() {
     chatBox.innerHTML = "";
     messages.forEach((msg) => {
       const isMe = msg.sender_id == userId;
-      const nameToDisplay = isMe ? "" : msg.sender_name;
+      const nameToDisplay = isMe ? "You" : msg.sender_name;
       addMessage(msg.message, isMe ? "me" : "other", nameToDisplay);
     });
   } catch (err) {
@@ -123,26 +136,32 @@ async function loadReceiverName() {
 // UI HELPER
 // ==========================
 function addMessage(text, side = "me", name = "") {
+  // 1. Buat Wrapper Baris
   const wrapper = document.createElement("div");
-  wrapper.className = side === "me" ? "text-end mb-3" : "text-start mb-3";
+  wrapper.className = `message-row ${side}`; // Menggunakan class .message-row .me atau .other
 
+  // 2. Buat Bubble Pesan
   const bubble = document.createElement("div");
-  bubble.className = `p-2 rounded d-inline-block ${side === "me" ? "bg-primary text-white" : "bg-light border"}`;
-  bubble.style.maxWidth = "80%";
+  // PENTING: Gunakan class 'message' agar CSS white-space: pre-wrap bekerja
+  bubble.className = `message ${side}`;
 
-  const nameTag = document.createElement("small");
-  nameTag.className = "d-block fw-bold mb-1";
-  nameTag.style.fontSize = "0.7rem";
-  nameTag.textContent = name;
+  // 3. Tambahkan Nama Pengirim (jika ada)
+  if (name) {
+    const nameTag = document.createElement("div");
+    nameTag.className = "message-name";
+    nameTag.textContent = name;
+    bubble.appendChild(nameTag);
+  }
 
-  const textNode = document.createElement("span");
+  // 4. Tambahkan Isi Pesan
+  const textNode = document.createElement("div");
   textNode.textContent = text;
+  // TextContent menjaga karakter \n (baris baru) agar tidak hilang
 
-  bubble.appendChild(nameTag);
   bubble.appendChild(textNode);
   wrapper.appendChild(bubble);
   chatBox.appendChild(wrapper);
 
-  // Auto-scroll
+  // 5. Auto-scroll ke paling bawah
   chatBox.scrollTop = chatBox.scrollHeight;
 }
